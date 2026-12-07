@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playbook editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+html{color-scheme:dark}
+body{margin:0;background:#0a0a0b;overflow:hidden}
+*{scrollbar-width:thin;scrollbar-color:#34343a transparent}
+*:hover{scrollbar-color:#424249 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#34343a;border:3px solid transparent;border-radius:9999px;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:#424249}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+a{color:#c9c9ce}a:hover{color:#f5f5f6}
+button,input,select{font-family:inherit}
+::placeholder{color:#5f5f67}
+*:focus-visible{outline:2px solid #f5f5f6;outline-offset:2px}
+.dc-search input:focus-visible{outline:none}
+.dc-row-main{transition:background 120ms cubic-bezier(0.2,0,0,1)}
+.dc-row-main:hover{background:#17171a !important}
+.dc-row-del{opacity:0;transition:opacity 120ms cubic-bezier(0.2,0,0,1)}
+.dc-row:hover .dc-row-del,.dc-row:focus-within .dc-row-del{opacity:1}
+.dc-row-del:hover{color:#f06066 !important;background:#1d1d21 !important}
+@media (hover: none){.dc-row-del{opacity:1}}
+.dc-menu-item:hover{background:#232328 !important}
+@media (prefers-reduced-motion: reduce){.dc-panel{transition:none !important}}
+.dc-danger:hover{background:#f06066 !important;color:#0a0a0b !important;border-color:#f06066 !important}
+</style>
+</helmet>
+<div style="position: relative; display: flex; height: 100vh; overflow: hidden; background: #0a0a0b; color: #f5f5f6; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.55;">
+
+<nav aria-label="Main" style="flex: 0 0 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; box-sizing: border-box; border-right: 1px solid #26262b;">
+<a href="Main.dc.html" aria-label="Doctrine home" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; color: #f5f5f6; margin-bottom: 12px;">
+<svg viewBox="289 347 675 568" width="22" height="19" fill="currentColor" aria-hidden="true"><path d="M289 347 L610 548 L610 915 L289 720 Z"></path><path d="M647 548 L964 347 L964 420 L647 621 Z"></path><path d="M647 677 L964 478 L964 720 L647 915 Z"></path></svg>
+</a>
+<a href="Main.dc.html" aria-label="Playbooks" aria-current="page" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 6px; background: #17171a; color: #f5f5f6;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5H4z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5H20z"></path></svg>
+</a>
+<a href="Versus.dc.html" aria-label="Versus" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 6px; color: #8b8b93;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="m13 19 6-6"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="m5 14 4 4"></path><path d="m7 17-3 3"></path><path d="m3 19 2 2"></path></svg>
+</a>
+<div style="flex-grow: 1;"></div>
+<button type="button" aria-label="Settings" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>
+</button>
+</nav>
+
+<aside id="side-panel" aria-label="Playbooks" class="dc-panel" style="min-height: 0; overflow: hidden; box-sizing: border-box; {{ panelStyle }}">
+<div style="width: 272px; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px 12px; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 4px; padding: 0 4px;">
+<h1 style="flex: 1; margin: 0; font-size: 14px; font-weight: 600;">Playbooks</h1>
+<button type="button" onClick="{{ togglePanel }}" aria-label="Hide playbooks panel" aria-controls="side-panel" aria-expanded="true" title="Hide panel" style="display: flex; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="m15 10-2 2 2 2"></path></svg>
+</button>
+<a href="NewPlaybook.dc.html" aria-label="New playbook" style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 6px; color: #c9c9ce; border: 1px solid #34343a; background: #17171a; box-sizing: border-box;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</a>
+</div>
+
+<div class="dc-search" style="position: relative;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 36px; padding: 5px 8px; box-sizing: border-box; border-radius: 6px; background: #111113; {{ barStyle }}">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8b93" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 15px; margin-right: 2px;"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="0">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 2px 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 12px;">
+<sc-if value="{{ c.hasKey }}" hint-placeholder-val="{{ true }}"><span style="color: #8b8b93;">{{ c.key }}</span></sc-if>
+{{ c.value }}
+<button type="button" aria-label="{{ c.removeLabel }}" onClick="{{ c.remove }}" style="display: flex; width: 18px; height: 18px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</span>
+</sc-for>
+<input type="text" role="combobox" aria-label="Search or filter playbooks" aria-autocomplete="list" aria-controls="pb-suggest" aria-expanded="{{ open }}" value="{{ q }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ placeholder }}" style="flex: 1; min-width: 90px; height: 24px; padding: 0 2px; border: 0; background: transparent; color: #f5f5f6; font-size: 13px; outline: none;">
+</div>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div id="pb-suggest" role="listbox" aria-label="Filter suggestions" style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 5; display: flex; flex-direction: column; padding: 4px; border: 1px solid #34343a; border-radius: 8px; background: #1d1d21; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<sc-for list="{{ suggestions }}" as="sg" hint-placeholder-count="3">
+<button type="button" role="option" aria-selected="{{ sg.first }}" onMouseDown="{{ sg.apply }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 4px; color: #f5f5f6; text-align: left; font-size: 13px; cursor: pointer; {{ sg.style }}">
+<span><span style="color: #8b8b93;">{{ sg.keyText }}</span>{{ sg.valueText }}</span>
+<span style="margin-left: auto; font-size: 12px; color: #8b8b93;">{{ sg.hint }}</span>
+</button>
+</sc-for>
+<div style="margin-top: 4px; padding: 6px 8px 2px; border-top: 1px solid #26262b; font-size: 12px; color: #8b8b93;">Enter adds the top match · Backspace removes a filter</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px; min-height: 20px;">
+<span style="font-size: 12px; color: #8b8b93;">{{ countLabel }}</span>
+<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ clear }}" style="height: 20px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: #c9c9ce; font-size: 12px; font-weight: 500; cursor: pointer;">Clear</button>
+</sc-if>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; margin: 0 -4px; padding: 0 4px 4px; display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<div style="padding: 8px 4px 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: #8b8b93;">{{ g.label }}</div>
+<sc-for list="{{ g.items }}" as="item" hint-placeholder-count="3">
+<div class="dc-row" style="position: relative;">
+<a href="Main.dc.html" class="dc-row-main" aria-current="{{ item.ariaCurrent }}" style="display: flex; flex-direction: column; gap: 2px; padding: 8px 36px 8px 10px; border-radius: 6px; text-decoration: none; {{ item.style }}">
+<span style="font-size: 13px; font-weight: 500;">{{ item.name }}</span>
+<span style="font-size: 12px; color: #8b8b93;">{{ item.meta }}</span>
+</a>
+<button type="button" class="dc-row-del" onClick="{{ item.askDelete }}" aria-label="{{ item.deleteLabel }}" style="position: absolute; top: 50%; right: 6px; margin-top: -14px; display: flex; width: 28px; height: 28px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
+</button>
+</div>
+</sc-for>
+</sc-for>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 32px 8px; text-align: center;">
+<span style="font-size: 13px; font-weight: 500; color: #c9c9ce;">No playbooks match</span>
+<span style="font-size: 12px; color: #8b8b93;">Remove a filter, or clear them all.</span>
+</div>
+</sc-if>
+</div>
+</div>
+</aside>
+
+<main style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column;">
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-bottom: 1px solid #26262b;">
+<sc-if value="{{ panelClosed }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ togglePanel }}" aria-label="Show playbooks panel" aria-controls="side-panel" aria-expanded="false" title="Show panel" style="display: flex; width: 32px; height: 32px; margin-left: -8px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="m13 10 2 2-2 2"></path></svg>
+</button>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #8b8b93;">
+<span>Ascent</span>
+<span aria-hidden="true">/</span>
+<span style="color: #f5f5f6; font-weight: 500;">A Main Execute</span>
+</div>
+<div style="flex-grow: 1;"></div>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8b8b93;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+Saved</span>
+<div role="group" aria-label="Editor view" style="display: flex; padding: 2px; border: 1px solid #26262b; border-radius: 6px; background: #111113;">
+<button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; font-size: 13px; font-weight: 500; cursor: pointer;">Write</button>
+<button type="button" aria-pressed="true" style="height: 28px; padding: 0 10px; border: 0; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 13px; font-weight: 500; cursor: pointer;">Split</button>
+<button type="button" aria-pressed="false" style="height: 28px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; font-size: 13px; font-weight: 500; cursor: pointer;">Preview</button>
+</div>
+<a href="Versus.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid #34343a; border-radius: 6px; background: #17171a; color: #f5f5f6; font-size: 14px; font-weight: 500; text-decoration: none; box-sizing: border-box;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="m13 19 6-6"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="m5 14 4 4"></path><path d="m7 17-3 3"></path><path d="m3 19 2 2"></path></svg>
+Test in Versus</a>
+<div style="position: relative;">
+<button type="button" onClick="{{ toggleMenu }}" aria-label="More options" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; cursor: pointer; {{ moreStyle }}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+</button>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeMenu }}" style="position: fixed; inset: 0; z-index: 5;"></div>
+<div role="menu" aria-label="Playbook options" onKeyDown="{{ onMenuKey }}" style="position: absolute; top: calc(100% + 4px); right: 0; z-index: 6; width: 208px; display: flex; flex-direction: column; padding: 4px; border: 1px solid #34343a; border-radius: 8px; background: #1d1d21; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<button type="button" role="menuitem" class="dc-menu-item" onClick="{{ closeMenu }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: #f5f5f6; font-size: 13px; text-align: left; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b8b93" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+Duplicate</button>
+<button type="button" role="menuitem" class="dc-menu-item" onClick="{{ closeMenu }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: #f5f5f6; font-size: 13px; text-align: left; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b8b93" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>
+Export Markdown</button>
+<div role="separator" style="height: 1px; margin: 4px 0; background: #26262b;"></div>
+<button type="button" role="menuitem" class="dc-menu-item" onClick="{{ askDeleteOpen }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: #f06066; font-size: 13px; text-align: left; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
+Delete playbook…</button>
+</div>
+</sc-if>
+</div>
+</header>
+
+<div role="group" aria-label="Tags" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 20px; border-bottom: 1px solid #26262b;">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #17171a; color: #f5f5f6; font-size: 12px;"><span style="color: #8b8b93;">type</span>roundplan</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #17171a; color: #f5f5f6; font-size: 12px;"><span style="color: #8b8b93;">buy</span>pistol</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #17171a; color: #f5f5f6; font-size: 12px;"><span style="color: #8b8b93;">side</span>attack</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #17171a; color: #f5f5f6; font-size: 12px;"><span style="color: #8b8b93;">map</span>ascent</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #17171a; color: #f5f5f6; font-size: 12px;"><span style="color: #8b8b93;">team</span>main-roster</span>
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #17171a; color: #f5f5f6; font-size: 12px;">execute</span>
+<button type="button" style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #34343a; border-radius: 4px; background: transparent; color: #8b8b93; font-size: 12px; cursor: pointer;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Tag</button>
+</div>
+
+<div role="toolbar" aria-label="Formatting" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px 16px; border-bottom: 1px solid #26262b;">
+<button type="button" aria-label="Heading" style="width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; font-size: 13px; font-weight: 600; cursor: pointer;">H</button>
+<button type="button" aria-label="Bold" style="width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; font-size: 13px; font-weight: 600; cursor: pointer;">B</button>
+<button type="button" aria-label="Italic" style="width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; font-size: 13px; font-style: italic; cursor: pointer;">I</button>
+<span aria-hidden="true" style="width: 1px; height: 18px; margin: 0 6px; background: #26262b;"></span>
+<button type="button" aria-label="Bulleted list" style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="0.8"></circle><circle cx="4.5" cy="12" r="0.8"></circle><circle cx="4.5" cy="18" r="0.8"></circle></svg>
+</button>
+<button type="button" aria-label="Numbered list" style="width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; font-size: 12px; font-weight: 600; cursor: pointer;">1.</button>
+<button type="button" aria-label="Checklist" style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 3-3"></path><path d="m3 16 2 2 3-3"></path><path d="M12 8h9M12 17h9"></path></svg>
+</button>
+<span aria-hidden="true" style="width: 1px; height: 18px; margin: 0 6px; background: #26262b;"></span>
+<button type="button" aria-label="Link" style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"></path><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"></path></svg>
+</button>
+<button type="button" aria-label="Code" style="display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"></path><path d="m16 8 4 4-4 4"></path></svg>
+</button>
+</div>
+
+<div style="flex: 1; display: flex; min-height: 0;">
+<section aria-label="Markdown source" style="flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 24px 28px; box-sizing: border-box; border-right: 1px solid #26262b; background: #0a0a0b;">
+<pre style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.75; color: #c9c9ce; white-space: pre-wrap;"><span style="color: #8b8b93;">---
+tags: [type:roundplan, buy:pistol, side:attack,
+       map:ascent, team:main-roster, execute]
+---</span>
+<span style="color: #f5f5f6; font-weight: 500;"># A Main Execute</span>
+
+<span style="color: #f5f5f6; font-weight: 500;">## Setup</span>
+- Controller smokes Heaven and Tree
+- Initiator flashes over the A Main wall on the 1:20 call
+- Duelist entries first, clears Generator
+
+<span style="color: #f5f5f6; font-weight: 500;">## Execute</span>
+1. Default mid for info until 1:30
+2. Collapse to A Main on the "go" call
+3. Plant default, behind Generator
+
+<span style="color: #f5f5f6; font-weight: 500;">## If it goes wrong</span>
+- Two down before plant → fall back to Tree, play for picks
+- Heavy Heaven presence → swap to B through Market
+
+<span style="color: #f5f5f6; font-weight: 500;">## Post-plant</span>
+- [ ] Hold from Wine and the A Main entrance
+- [ ] Save one molly for the default plant</pre>
+</section>
+<section aria-label="Preview" style="flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 24px 32px; box-sizing: border-box; background: #0a0a0b; font-size: 16px; line-height: 1.6; color: #f5f5f6;">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 16px;">
+<h2 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.4px;">A Main Execute</h2>
+<h3 style="margin: 8px 0 0; font-size: 18px; font-weight: 500; letter-spacing: -0.2px;">Setup</h3>
+<ul style="margin: 0; padding-left: 20px; color: #c9c9ce; display: flex; flex-direction: column; gap: 4px;">
+<li>Controller smokes Heaven and Tree</li>
+<li>Initiator flashes over the A Main wall on the 1:20 call</li>
+<li>Duelist entries first, clears Generator</li>
+</ul>
+<h3 style="margin: 8px 0 0; font-size: 18px; font-weight: 500; letter-spacing: -0.2px;">Execute</h3>
+<ol style="margin: 0; padding-left: 20px; color: #c9c9ce; display: flex; flex-direction: column; gap: 4px;">
+<li>Default mid for info until 1:30</li>
+<li>Collapse to A Main on the "go" call</li>
+<li>Plant default, behind Generator</li>
+</ol>
+<h3 style="margin: 8px 0 0; font-size: 18px; font-weight: 500; letter-spacing: -0.2px;">If it goes wrong</h3>
+<ul style="margin: 0; padding-left: 20px; color: #c9c9ce; display: flex; flex-direction: column; gap: 4px;">
+<li>Two down before plant → fall back to Tree, play for picks</li>
+<li>Heavy Heaven presence → swap to B through Market</li>
+</ul>
+<h3 style="margin: 8px 0 0; font-size: 18px; font-weight: 500; letter-spacing: -0.2px;">Post-plant</h3>
+<div style="display: flex; flex-direction: column; gap: 8px; color: #c9c9ce;">
+<label style="display: flex; align-items: center; gap: 10px;"><input type="checkbox" style="width: 16px; height: 16px; accent-color: #f5f5f6;"> Hold from Wine and the A Main entrance</label>
+<label style="display: flex; align-items: center; gap: 10px;"><input type="checkbox" style="width: 16px; height: 16px; accent-color: #f5f5f6;"> Save one molly for the default plant</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ noOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px; text-align: center;">
+<sc-if value="{{ panelClosed }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ togglePanel }}" aria-label="Show playbooks panel" aria-controls="side-panel" aria-expanded="false" title="Show panel" style="position: absolute; top: 12px; left: 12px; display: flex; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="m13 10 2 2-2 2"></path></svg>
+</button>
+</sc-if>
+<span style="font-size: 16px; font-weight: 500; color: #f5f5f6;">No playbook open</span>
+<span style="font-size: 14px; color: #8b8b93;">{{ emptyHint }}</span>
+<a href="NewPlaybook.dc.html" style="margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 6px; background: #f5f5f6; color: #0a0a0b; font-size: 14px; font-weight: 500; text-decoration: none;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+New playbook</a>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 32px 16px; box-sizing: border-box; background: rgba(0, 0, 0, 0.6);">
+<section role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-desc" onKeyDown="{{ onConfirmKey }}" style="width: 100%; max-width: 440px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #34343a; border-radius: 12px; background: #17171a; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 4px;">
+<h2 id="del-title" style="margin: 0; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.2px;">Delete this playbook?</h2>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid #26262b; border-radius: 6px; background: #111113;">
+<span style="font-size: 13px; font-weight: 500;">{{ confirmName }}</span>
+<span style="font-size: 12px; color: #8b8b93;">{{ confirmMeta }}</span>
+</div>
+<p id="del-desc" style="margin: 0; font-size: 14px; color: #c9c9ce;">{{ confirmBody }}</p>
+</div>
+<div style="flex: 0 0 auto; display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px 20px;">
+<button type="button" onClick="{{ cancelDelete }}" style="height: 36px; padding: 0 14px; border: 1px solid #34343a; border-radius: 6px; background: #1d1d21; color: #f5f5f6; font-size: 14px; font-weight: 500; cursor: pointer;">Cancel</button>
+<button type="button" class="dc-danger" onClick="{{ confirmDelete }}" style="height: 36px; padding: 0 14px; border: 1px solid #34343a; border-radius: 6px; background: #17171a; color: #f06066; font-size: 14px; font-weight: 500; cursor: pointer;">Delete playbook</button>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #34343a; border-radius: 8px; background: #1d1d21; color: #f5f5f6; font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9c9ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startState":{"editor":"enum","options":["Editing","Options menu","Delete confirm"],"default":"Editing"},"sidePanel":{"editor":"enum","options":["Open","Closed"],"default":"Open"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+panelStyle(closed) {
+// Width slides over 250ms; visibility flips after the close finishes so the hidden list can't take focus
+var ease = 'flex-basis 250ms cubic-bezier(0.2, 0, 0, 1)';
+return closed
+? 'flex: 0 0 0px; border-right: 0 solid #26262b; visibility: hidden; transition: ' + ease + ', visibility 0s linear 250ms;'
+: 'flex: 0 0 273px; border-right: 1px solid #26262b; visibility: visible; transition: ' + ease + ', visibility 0s;';
+}
+sessionsUsing() {
+// Saved Versus sessions per playbook id (matches the Versus board's sample sessions)
+return { 1: 2, 3: 2, 8: 1, 9: 1, 5: 1, 11: 1 };
+}
+showToast(text) {
+var self = this;
+if (this._toastT) { clearTimeout(this._toastT); }
+this.setState({ toast: text });
+this._toastT = setTimeout(function () { self._toastT = null; self.setState({ toast: null }); }, 5000);
+}
+componentWillUnmount() {
+if (this._toastT) { clearTimeout(this._toastT); this._toastT = null; }
+}
+books() {
+return [
+{ id: 1, name: 'A Main Execute', type: 'roundplan', buy: 'pistol', side: 'attack', map: 'ascent', team: 'main-roster', free: ['execute'] },
+{ id: 2, name: 'Mid Control Default', type: 'gameplan', buy: null, side: 'attack', map: 'ascent', team: 'main-roster', free: ['default'] },
+{ id: 3, name: 'Default Pistol Hold', type: 'roundplan', buy: 'pistol', side: 'defence', map: 'ascent', team: 'main-roster', free: ['hold'] },
+{ id: 4, name: 'B Retake Stack', type: 'roundplan', buy: 'full', side: 'defence', map: 'ascent', team: 'main-roster', free: ['retake'] },
+{ id: 8, name: 'Split A Pistol', type: 'roundplan', buy: 'pistol', side: 'attack', map: 'ascent', team: 'rival-team', free: ['split'] },
+{ id: 9, name: 'Pistol Stack A', type: 'roundplan', buy: 'pistol', side: 'defence', map: 'ascent', team: 'rival-team', free: ['stack'] },
+{ id: 5, name: 'Hookah Fake into A', type: 'roundplan', buy: 'force', side: 'attack', map: 'bind', team: 'main-roster', free: ['fake'] },
+{ id: 6, name: 'Short Save Setup', type: 'roundplan', buy: 'save', side: 'defence', map: 'bind', team: 'main-roster', free: [] },
+{ id: 10, name: 'Anti-eco Hold', type: 'roundplan', buy: 'full', side: 'defence', map: 'bind', team: 'rival-team', free: ['anti-eco'] },
+{ id: 11, name: 'Hookah Force Retake', type: 'roundplan', buy: 'force', side: 'defence', map: 'bind', team: 'rival-team', free: ['retake'] },
+{ id: 7, name: 'C Long Lurk', type: 'roundplan', buy: 'half', side: 'attack', map: 'haven', team: 'main-roster', free: ['lurk'] }
+];
+}
+vocab() {
+return {
+side: ['attack', 'defence'],
+type: ['roundplan', 'gameplan'],
+buy: ['pistol', 'force', 'full', 'save', 'half'],
+map: ['ascent', 'bind', 'haven', 'lotus', 'split', 'sunset', 'icebox'],
+team: ['main-roster', 'academy', 'rival-team']
+};
+}
+freeTags() {
+var out = [];
+this.books().forEach(function (b) { b.free.forEach(function (t) { if (out.indexOf(t) === -1) { out.push(t); } }); });
+return out;
+}
+suggest(q, chips, locked) {
+var v = this.vocab();
+var keys = Object.keys(v);
+var used = chips.map(function (c) { return c.split(':')[0]; });
+var hintFor = function (k) { return v[k].slice(0, 3).join(', ') + (v[k].length > 3 ? '…' : ''); };
+q = (q || '').trim().toLowerCase();
+var out = [];
+if (q === '') {
+keys.forEach(function (k) { if (used.indexOf(k) === -1 && locked.indexOf(k) === -1) { out.push({ kind: 'key', key: k, value: '', hint: hintFor(k) }); } });
+return out;
+}
+var ci = q.indexOf(':');
+if (ci !== -1) {
+var k = q.slice(0, ci);
+var part = q.slice(ci + 1);
+if (v[k] && locked.indexOf(k) === -1) {
+v[k].forEach(function (val) { if (val.indexOf(part) === 0 && chips.indexOf(k + ':' + val) === -1) { out.push({ kind: 'chip', key: k, value: val, hint: '' }); } });
+}
+return out.slice(0, 8);
+}
+keys.forEach(function (k) { if (k.indexOf(q) === 0 && locked.indexOf(k) === -1) { out.push({ kind: 'key', key: k, value: '', hint: hintFor(k) }); } });
+keys.forEach(function (k) {
+if (locked.indexOf(k) !== -1) return;
+v[k].forEach(function (val) { if (val.indexOf(q) === 0 && chips.indexOf(k + ':' + val) === -1) { out.push({ kind: 'chip', key: k, value: val, hint: '' }); } });
+});
+this.freeTags().forEach(function (t) { if (t.indexOf(q) === 0 && chips.indexOf(t) === -1) { out.push({ kind: 'chip', key: '', value: t, hint: 'tag' }); } });
+return out.slice(0, 8);
+}
+tagsOf(b) {
+return ['type:' + b.type, 'side:' + b.side, 'map:' + b.map, 'team:' + b.team].concat(b.buy ? ['buy:' + b.buy] : []).concat(b.free);
+}
+matches(b, chips, text) {
+var tags = this.tagsOf(b);
+if (!chips.every(function (c) { return tags.indexOf(c) !== -1; })) return false;
+var words = (text || '').toLowerCase().split(/\s+/).filter(function (w) { return w && w.indexOf(':') === -1; });
+var hay = b.name.toLowerCase() + ' ' + tags.join(' ');
+return words.every(function (w) { return hay.indexOf(w) !== -1; });
+}
+withChip(chips, key, value) {
+var next = chips.filter(function (c) { return key ? c.split(':')[0] !== key : c !== value; });
+next.push(key ? key + ':' + value : value);
+return next;
+}
+renderVals() {
+var self = this;
+var s = this.state || {};
+var chips = s.chips || [];
+var q = s.q || '';
+var focus = !!s.focus;
+var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+var teamLabel = function (t) { return t === 'main-roster' ? 'Main roster' : (t === 'academy' ? 'Academy' : '[Rival team]'); };
+var buyLabel = { pistol: 'Pistol', force: 'Force buy', full: 'Full buy', save: 'Save', half: 'Half buy' };
+
+var raw = this.suggest(q, chips, []);
+var apply = function (sg) {
+if (sg.kind === 'key') { self.setState({ q: sg.key + ':', focus: true }); }
+else { self.setState({ chips: self.withChip(chips, sg.key, sg.value), q: '', focus: true }); }
+};
+var suggestions = raw.map(function (sg, i) {
+return {
+keyText: sg.key ? sg.key + ':' : '',
+valueText: sg.value,
+hint: sg.hint,
+first: i === 0,
+style: i === 0 ? 'background: #232328;' : 'background: transparent;',
+apply: function (e) { if (e && e.preventDefault) { e.preventDefault(); } apply(sg); }
+};
+});
+
+var start = this.props.startState || 'Editing';
+var panelClosed = ('panelClosed' in s) ? !!s.panelClosed : this.props.sidePanel === 'Closed';
+var deleted = s.deleted || [];
+var all = this.books().filter(function (b) { return deleted.indexOf(b.id) === -1; });
+var find = function (id) { var hit = null; all.forEach(function (b) { if (b.id === id) { hit = b; } }); return hit; };
+var openB = find(('openId' in s) ? s.openId : 1);
+var confirmB = find(('confirmId' in s) ? s.confirmId : (start === 'Delete confirm' ? 1 : null));
+var menuOpen = ('menuOpen' in s) ? !!s.menuOpen : start === 'Options menu';
+var askDelete = function (id) { self.setState({ confirmId: id, menuOpen: false }); };
+var describe = function (b) {
+return cap(b.map) + ' · ' + cap(b.side) + ' · ' + (b.type === 'gameplan' ? 'Gameplan' : buyLabel[b.buy]) + ' · ' + teamLabel(b.team);
+};
+var used = confirmB ? (this.sessionsUsing()[confirmB.id] || 0) : 0;
+
+var list = all.filter(function (b) { return self.matches(b, chips, q); });
+var maps = this.vocab().map;
+var groups = maps.map(function (m) {
+var items = list.filter(function (b) { return b.map === m; }).map(function (b) {
+var current = !!openB && b.id === openB.id;
+var meta = cap(b.side) + ' · ' + (b.type === 'gameplan' ? 'Gameplan' : buyLabel[b.buy]);
+if (b.team !== 'main-roster') { meta = meta + ' · ' + teamLabel(b.team); }
+return {
+name: b.name,
+meta: meta,
+ariaCurrent: current ? 'page' : undefined,
+style: current ? 'background: #17171a; color: #f5f5f6;' : 'background: transparent; color: #c9c9ce;',
+deleteLabel: 'Delete playbook ' + b.name,
+askDelete: function () { askDelete(b.id); }
+};
+});
+return { label: cap(m), items: items };
+}).filter(function (g) { return g.items.length > 0; });
+
+var chipVals = chips.map(function (c, i) {
+var ci = c.indexOf(':');
+var key = ci === -1 ? '' : c.slice(0, ci);
+var value = ci === -1 ? c : c.slice(ci + 1);
+return {
+hasKey: key !== '',
+key: key,
+value: value,
+removeLabel: 'Remove filter ' + c,
+remove: function () { self.setState({ chips: chips.filter(function (x, j) { return j !== i; }) }); }
+};
+});
+
+return {
+chips: chipVals,
+q: q,
+open: focus && suggestions.length > 0,
+suggestions: suggestions,
+barStyle: focus ? 'border: 1px solid #8b8b93;' : 'border: 1px solid #34343a;',
+placeholder: chips.length ? 'Add a filter or search' : 'Search, or type side: map: buy:',
+onInput: function (e) { self.setState({ q: e.target.value, focus: true }); },
+onFocus: function () { self.setState({ focus: true }); },
+onBlur: function () { self.setState({ focus: false }); },
+onKey: function (e) {
+if (e.key === 'Enter') { e.preventDefault(); if (raw.length) { apply(raw[0]); } }
+else if (e.key === 'Backspace' && q === '' && chips.length) { self.setState({ chips: chips.slice(0, -1) }); }
+else if (e.key === 'Escape') { self.setState({ focus: false }); }
+},
+hasFilters: chips.length > 0 || q !== '',
+clear: function () { self.setState({ chips: [], q: '' }); },
+groups: groups,
+isEmpty: list.length === 0,
+countLabel: list.length === 1 ? '1 playbook' : list.length + ' playbooks',
+
+panelClosed: panelClosed,
+panelStyle: this.panelStyle(panelClosed),
+togglePanel: function () { self.setState({ panelClosed: !panelClosed }); },
+emptyHint: panelClosed ? 'Open the playbooks panel to pick one, or start a new one.' : 'Pick one from the list, or start a new one.',
+hasOpen: !!openB,
+noOpen: !openB,
+menuOpen: menuOpen,
+moreStyle: menuOpen ? 'background: #1d1d21; color: #f5f5f6;' : 'background: transparent; color: #8b8b93;',
+toggleMenu: function () { self.setState({ menuOpen: !menuOpen }); },
+closeMenu: function () { self.setState({ menuOpen: false }); },
+onMenuKey: function (e) { if (e.key === 'Escape') { self.setState({ menuOpen: false }); } },
+askDeleteOpen: function () { if (openB) { askDelete(openB.id); } },
+
+confirmOpen: !!confirmB,
+confirmName: confirmB ? confirmB.name : '',
+confirmMeta: confirmB ? describe(confirmB) : '',
+confirmBody: used === 0
+? 'It’s deleted for good. No saved Versus sessions use it.'
+: 'It’s deleted for good. The ' + (used === 1 ? 'saved Versus session that used it keeps' : used + ' saved Versus sessions that used it keep') + ' their own copy, so their traces still read correctly.',
+cancelDelete: function () { self.setState({ confirmId: null }); },
+onConfirmKey: function (e) { if (e.key === 'Escape') { self.setState({ confirmId: null }); } },
+confirmDelete: function () {
+if (!confirmB) return;
+var patch = { deleted: deleted.concat([confirmB.id]), confirmId: null, menuOpen: false };
+if (openB && openB.id === confirmB.id) { patch.openId = null; }
+self.setState(patch);
+self.showToast('Playbook deleted');
+},
+hasToast: !!s.toast,
+toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

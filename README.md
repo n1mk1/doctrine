@@ -6,7 +6,7 @@
 
 A framework for Valorant teams to build, test and compare their macro playbook.
 
-> Status: concept and design. No application code yet. This repository holds the product intent, the vision and the UI/UX design system that the build will follow.
+> Status: concept and design. No application code yet. This repository holds the product intent, the vision, the UI/UX design system and the UI mockups that the build will follow.
 
 ## Intention
 
@@ -100,4 +100,5 @@ Keep them single-color (black, or white on dark). Don't stretch, recolor or redr
 | [README.md](README.md) | This overview |
 | [design.md](design.md) | Design system: tokens, components, interaction patterns |
 | [CLAUDE.md](CLAUDE.md) | Product rules and conventions for building Doctrine |
+| [mockups/](mockups/) | Interactive UI mockups of the playbook editor, new playbook dialog and Versus |
 | [brand/](brand/) | Logo files |

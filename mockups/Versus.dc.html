@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Versus</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+html{color-scheme:dark}
+body{margin:0;background:#0a0a0b;overflow:hidden}
+*{scrollbar-width:thin;scrollbar-color:#34343a transparent}
+*:hover{scrollbar-color:#424249 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#34343a;border:3px solid transparent;border-radius:9999px;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:#424249}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+a{color:#c9c9ce}a:hover{color:#f5f5f6}
+button,input,select{font-family:inherit}
+button:disabled,select:disabled{opacity:0.5;cursor:not-allowed}
+::placeholder{color:#5f5f67}
+*:focus-visible{outline:2px solid #f5f5f6;outline-offset:2px}
+.dc-search input:focus-visible{outline:none}
+.dc-row-main{background:transparent;transition:background 120ms cubic-bezier(0.2,0,0,1)}
+.dc-row-main:hover:not(:disabled){background:#17171a}
+.dc-row-del{opacity:0;transition:opacity 120ms cubic-bezier(0.2,0,0,1)}
+.dc-row:hover .dc-row-del,.dc-row:focus-within .dc-row-del{opacity:1}
+.dc-row-del:hover:not(:disabled){color:#f06066 !important;background:#1d1d21 !important}
+@media (hover: none){.dc-row-del{opacity:1}}
+.dc-danger:hover:not(:disabled){background:#f06066 !important;color:#0a0a0b !important;border-color:#f06066 !important}
+@keyframes dcpulse{0%,100%{opacity:0.35}50%{opacity:1}}
+@keyframes dcblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.dc-pulse{animation:dcpulse 1.2s ease-in-out infinite}
+.dc-caret{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:#c9c9ce;animation:dcblink 1s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.dc-pulse,.dc-caret{animation:none}.dc-panel{transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; display: flex; height: 100vh; overflow: hidden; background: #0a0a0b; color: #f5f5f6; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.55;">
+
+<nav aria-label="Main" style="flex: 0 0 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; box-sizing: border-box; border-right: 1px solid #26262b;">
+<a href="Main.dc.html" aria-label="Doctrine home" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; color: #f5f5f6; margin-bottom: 12px;">
+<svg viewBox="289 347 675 568" width="22" height="19" fill="currentColor" aria-hidden="true"><path d="M289 347 L610 548 L610 915 L289 720 Z"></path><path d="M647 548 L964 347 L964 420 L647 621 Z"></path><path d="M647 677 L964 478 L964 720 L647 915 Z"></path></svg>
+</a>
+<a href="Main.dc.html" aria-label="Playbooks" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 6px; color: #8b8b93;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5H4z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5H20z"></path></svg>
+</a>
+<a href="Versus.dc.html" aria-label="Versus" aria-current="page" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 6px; background: #17171a; color: #f5f5f6;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="m13 19 6-6"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="m5 14 4 4"></path><path d="m7 17-3 3"></path><path d="m3 19 2 2"></path></svg>
+</a>
+<div style="flex-grow: 1;"></div>
+<button type="button" aria-label="Settings" style="display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>
+</button>
+</nav>
+
+<aside id="side-panel" aria-label="Sessions" class="dc-panel" style="min-height: 0; overflow: hidden; box-sizing: border-box; {{ panelStyle }}">
+<div style="width: 272px; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px 12px; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 4px; padding: 0 4px;">
+<h2 style="flex: 1; margin: 0; font-size: 14px; font-weight: 600;">Sessions</h2>
+<button type="button" onClick="{{ togglePanel }}" aria-label="Hide sessions panel" aria-controls="side-panel" aria-expanded="true" title="Hide panel" style="display: flex; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="m15 10-2 2 2 2"></path></svg>
+</button>
+<button type="button" onClick="{{ newSession }}" disabled="{{ isRunning }}" aria-label="New session" style="display: flex; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center; border-radius: 6px; color: #c9c9ce; border: 1px solid #34343a; background: #17171a; box-sizing: border-box; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</div>
+
+<div class="dc-search" style="position: relative;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 36px; padding: 5px 8px; box-sizing: border-box; border-radius: 6px; background: #111113; {{ sBarStyle }}">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8b93" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 15px; margin-right: 2px;"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<sc-for list="{{ sChipVals }}" as="c" hint-placeholder-count="0">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 2px 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 12px;">
+<sc-if value="{{ c.hasKey }}" hint-placeholder-val="{{ true }}"><span style="color: #8b8b93;">{{ c.key }}</span></sc-if>
+{{ c.value }}
+<button type="button" aria-label="{{ c.removeLabel }}" onClick="{{ c.remove }}" style="display: flex; width: 18px; height: 18px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</span>
+</sc-for>
+<input type="text" role="combobox" aria-label="Search or filter sessions" aria-autocomplete="list" aria-controls="s-suggest" aria-expanded="{{ sOpen }}" value="{{ sQ }}" onChange="{{ onSInput }}" onKeyDown="{{ onSKey }}" onFocus="{{ onSFocus }}" onBlur="{{ onSBlur }}" placeholder="{{ sPlaceholder }}" style="flex: 1; min-width: 90px; height: 24px; padding: 0 2px; border: 0; background: transparent; color: #f5f5f6; font-size: 13px; outline: none;">
+</div>
+<sc-if value="{{ sOpen }}" hint-placeholder-val="{{ false }}">
+<div id="s-suggest" role="listbox" aria-label="Filter suggestions" style="position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 5; display: flex; flex-direction: column; padding: 4px; border: 1px solid #34343a; border-radius: 8px; background: #1d1d21; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<sc-for list="{{ sSuggestions }}" as="sg" hint-placeholder-count="3">
+<button type="button" role="option" aria-selected="{{ sg.first }}" onMouseDown="{{ sg.apply }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 4px; color: #f5f5f6; text-align: left; font-size: 13px; cursor: pointer; {{ sg.style }}">
+<span><span style="color: #8b8b93;">{{ sg.keyText }}</span>{{ sg.valueText }}</span>
+<span style="margin-left: auto; font-size: 12px; color: #8b8b93;">{{ sg.hint }}</span>
+</button>
+</sc-for>
+<div style="margin-top: 4px; padding: 6px 8px 2px; border-top: 1px solid #26262b; font-size: 12px; color: #8b8b93;">Enter adds the top match · Backspace removes a filter</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px; min-height: 20px;">
+<span style="font-size: 12px; color: #8b8b93;">{{ sCountLabel }}</span>
+<sc-if value="{{ sHasFilters }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ sClear }}" style="height: 20px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: #c9c9ce; font-size: 12px; font-weight: 500; cursor: pointer;">Clear</button>
+</sc-if>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; margin: 0 -4px; padding: 0 4px 4px; display: flex; flex-direction: column; gap: 2px;">
+<sc-if value="{{ showDraftRow }}" hint-placeholder-val="{{ true }}">
+<div aria-current="true" style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 6px; background: #1d1d21;">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;">
+<sc-if value="{{ isRunning }}" hint-placeholder-val="{{ false }}"><span class="dc-pulse" style="width: 6px; height: 6px; border-radius: 9999px; background: #c9c9ce;"></span></sc-if>
+New session</span>
+<span style="font-size: 12px; color: #c9c9ce; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ draftNames }}</span>
+<span style="font-size: 12px; color: #8b8b93;">{{ draftStatus }}</span>
+</div>
+</sc-if>
+<sc-for list="{{ sGroups }}" as="g" hint-placeholder-count="2">
+<div style="padding: 8px 4px 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: #8b8b93;">{{ g.label }}</div>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+<div class="dc-row" style="position: relative;">
+<button type="button" class="dc-row-main" onClick="{{ it.open }}" disabled="{{ it.locked }}" aria-current="{{ it.ariaCurrent }}" style="display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; text-align: left; color: #f5f5f6; cursor: pointer; {{ it.style }}">
+<span style="padding-right: 28px; font-size: 13px; font-weight: 500; line-height: 1.4;">{{ it.atkName }} <span style="color: #8b8b93; font-weight: 400;">vs</span> {{ it.defName }}</span>
+<span style="display: flex; align-items: baseline; gap: 8px; width: 100%; font-size: 12px; color: #8b8b93;">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ it.meta }}</span>
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; white-space: nowrap;">{{ it.time }}</span>
+</span>
+</button>
+<button type="button" class="dc-row-del" onClick="{{ it.askDelete }}" disabled="{{ it.locked }}" aria-label="{{ it.deleteLabel }}" style="position: absolute; top: 6px; right: 6px; display: flex; width: 28px; height: 28px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
+</button>
+</div>
+</sc-for>
+</sc-for>
+<sc-if value="{{ sEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 32px 8px; text-align: center;">
+<span style="font-size: 13px; font-weight: 500; color: #c9c9ce;">{{ sEmptyTitle }}</span>
+<span style="font-size: 12px; color: #8b8b93;">{{ sEmptyBody }}</span>
+</div>
+</sc-if>
+</div>
+</div>
+</aside>
+
+<main style="flex: 1; min-width: 0; height: 100%; display: flex; padding: 20px 24px; box-sizing: border-box; overflow: hidden;">
+<div style="width: 100%; max-width: 1160px; margin: 0 auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;">
+<sc-if value="{{ panelClosed }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ togglePanel }}" aria-label="Show sessions panel" aria-controls="side-panel" aria-expanded="false" title="Show panel" style="align-self: center; display: flex; width: 32px; height: 32px; margin-left: -8px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="m13 10 2 2-2 2"></path></svg>
+</button>
+</sc-if>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.4px;">Versus</h1>
+<p style="margin: 0; font-size: 13px; color: #8b8b93;">{{ subtitle }}</p>
+<sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8b8b93;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+{{ savedWhen }}</span>
+</sc-if>
+</header>
+
+<section aria-label="Matchup" style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid #26262b; border-radius: 8px; background: #111113;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+<div style="flex: 1 1 300px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid #34343a; border-radius: 8px; background: #17171a;">
+<div aria-hidden="true" style="display: flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 9999px; background: #f5f5f6; color: #0a0a0b;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="m13 19 6-6"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; align-items: baseline; gap: 8px; min-width: 0;">
+<span style="font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ atk.name }}</span>
+<span style="font-size: 12px; color: #8b8b93; white-space: nowrap;">{{ atk.team }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px;">
+<sc-for list="{{ atk.chips }}" as="c" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 12px; {{ c.style }}"><span style="color: #8b8b93;">{{ c.key }}</span>{{ c.value }}</span>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ showChange }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openAtk }}" disabled="{{ isRunning }}" aria-label="Change attack playbook" style="height: 32px; padding: 0 12px; border: 1px solid #34343a; border-radius: 6px; background: #1d1d21; color: #f5f5f6; font-size: 13px; font-weight: 500; cursor: pointer;">Change</button>
+</sc-if>
+</div>
+<div aria-hidden="true" style="display: flex; flex: 0 0 36px; width: 36px; height: 36px; margin: 0 auto; align-items: center; justify-content: center; border: 1px solid #34343a; border-radius: 9999px; font-size: 12px; font-weight: 500; color: #8b8b93;">vs</div>
+<div style="flex: 1 1 300px; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid #34343a; border-radius: 8px; background: #17171a;">
+<div aria-hidden="true" style="display: flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #f5f5f6; color: #f5f5f6; box-sizing: border-box;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; align-items: baseline; gap: 8px; min-width: 0;">
+<span style="font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ def.name }}</span>
+<span style="font-size: 12px; color: #8b8b93; white-space: nowrap;">{{ def.team }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px;">
+<sc-for list="{{ def.chips }}" as="c" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 12px; {{ c.style }}"><span style="color: #8b8b93;">{{ c.key }}</span>{{ c.value }}</span>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ showChange }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openDef }}" disabled="{{ isRunning }}" aria-label="Change defence playbook" style="height: 32px; padding: 0 12px; border: 1px solid #34343a; border-radius: 6px; background: #1d1d21; color: #f5f5f6; font-size: 13px; font-weight: 500; cursor: pointer;">Change</button>
+</sc-if>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;">
+<sc-if value="{{ matched }}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #8b8b93;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+{{ matchText }}</span>
+</sc-if>
+<sc-if value="{{ mismatched }}" hint-placeholder-val="{{ false }}">
+<span role="alert" style="display: inline-flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #f06066;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 14px; margin-top: 3px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+{{ matchText }}</span>
+</sc-if>
+<div style="flex-grow: 1;"></div>
+<div style="display: flex; gap: 8px;">
+<sc-if value="{{ showSummaryBtn }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ showSummary }}" style="height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #c9c9ce; font-size: 14px; font-weight: 500; cursor: pointer;">Show summary</button>
+</sc-if>
+<sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ run }}" disabled="{{ mismatched }}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #f5f5f6; color: #0a0a0b; font-size: 14px; font-weight: 500; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+Run Versus</button>
+</sc-if>
+<sc-if value="{{ isRunning }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ stop }}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid #34343a; border-radius: 6px; background: #17171a; color: #f5f5f6; font-size: 14px; font-weight: 500; cursor: pointer;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+Stop</button>
+</sc-if>
+<sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="dc-danger" onClick="{{ askDeleteActive }}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #34343a; border-radius: 6px; background: #17171a; color: #f06066; font-size: 14px; font-weight: 500; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg>
+Delete</button>
+<button type="button" onClick="{{ runAgain }}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #f5f5f6; color: #0a0a0b; font-size: 14px; font-weight: 500; cursor: pointer;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+Run again</button>
+</sc-if>
+</div>
+</div>
+</section>
+
+<sc-if value="{{ showSummaryCard }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Outcome" style="flex: 0 0 auto; display: flex; align-items: flex-start; gap: 16px; padding: 14px 16px; border: 1px solid #34343a; border-radius: 8px; background: #17171a;">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: #8b8b93;">Outcome</span>
+<span style="font-size: 16px; font-weight: 500;">{{ outcomeTitle }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #c9c9ce;">{{ outcomeBody }} <span style="color: #8b8b93;">{{ outcomeTurn }}</span></p>
+</div>
+<button type="button" onClick="{{ hideSummary }}" aria-label="Dismiss summary" style="display: flex; flex: 0 0 32px; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</section>
+</sc-if>
+
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 14px;">
+<sc-for list="{{ sides }}" as="side" hint-placeholder-count="2">
+<section aria-label="{{ side.aria }}" style="min-height: 0; display: flex; flex-direction: column; border: 1px solid #26262b; border-radius: 8px; background: #111113; overflow: hidden;">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #26262b;">
+<span style="padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 500; {{ side.badgeStyle }}">{{ side.label }}</span>
+<span style="font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ side.name }}</span>
+<div style="flex-grow: 1;"></div>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid #26262b; border-radius: 9999px; background: #17171a; font-size: 12px; font-weight: 500; {{ side.statusStyle }}">
+<sc-if value="{{ side.showPulse }}" hint-placeholder-val="{{ false }}"><span class="dc-pulse" style="width: 6px; height: 6px; border-radius: 9999px; background: currentColor;"></span></sc-if>
+{{ side.statusLabel }}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 16px; box-sizing: border-box; border-bottom: 1px solid #26262b;">
+<span style="font-size: 13px; color: #8b8b93;">{{ side.workLine }}</span>
+<div style="flex-grow: 1;"></div>
+<sc-if value="{{ side.showExpandAll }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ side.toggleAll }}" style="height: 26px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: #c9c9ce; font-size: 12px; font-weight: 500; cursor: pointer;">{{ side.expandAllLabel }}</button>
+</sc-if>
+</div>
+<div ref="{{ side.setEl }}" aria-live="polite" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px;">
+<sc-if value="{{ side.showEmpty }}" hint-placeholder-val="{{ true }}">
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;">
+<span style="font-size: 14px; font-weight: 500; color: #c9c9ce;">No run yet</span>
+<span style="max-width: 280px; font-size: 13px; color: #8b8b93;">Each decision, and the reasoning behind it, streams in here as the round plays out.</span>
+</div>
+</sc-if>
+<sc-for list="{{ side.steps }}" as="step" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px;">
+<div style="display: flex; flex-direction: column; align-items: center;">
+<span style="display: flex; width: 22px; height: 22px; flex: 0 0 22px; align-items: center; justify-content: center; border-radius: 9999px; box-sizing: border-box; {{ step.nodeStyle }}"><span style="width: 6px; height: 6px; border-radius: 9999px; background: currentColor;"></span></span>
+<span style="flex: 1; width: 1px; margin: 4px 0; background: #26262b;"></span>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px;">
+<div style="display: flex; align-items: baseline; gap: 10px; min-height: 22px;">
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #8b8b93;">{{ step.time }}</span>
+<sc-if value="{{ step.isDecided }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; font-weight: 500; color: #f5f5f6;">{{ step.decision }}</span></sc-if>
+<sc-if value="{{ step.isThinking }}" hint-placeholder-val="{{ false }}"><span class="dc-pulse" style="font-size: 14px; font-weight: 500; color: #c9c9ce;">Thinking…</span></sc-if>
+</div>
+<sc-if value="{{ step.isDecided }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-expanded="{{ step.expanded }}" onClick="{{ step.toggle }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px; margin-left: -6px; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; font-size: 13px; cursor: pointer;">{{ step.thoughtLabel }}
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ step.chevronStyle }}"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{ step.showThought }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #8b8b93;">{{ step.shownThought }}<sc-if value="{{ step.isThinking }}" hint-placeholder-val="{{ false }}"><span class="dc-caret"></span></sc-if></p>
+</sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ side.showDoneNode }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: center;">
+<span style="display: flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #34343a; background: #17171a; color: #c9c9ce; box-sizing: border-box;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+</span>
+<span style="font-size: 13px; color: #c9c9ce;">Done</span>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-for>
+</div>
+
+</div>
+</main>
+
+<sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 32px 16px; box-sizing: border-box; background: rgba(0, 0, 0, 0.6);">
+<section role="dialog" aria-modal="true" aria-labelledby="pk-title" style="width: 100%; max-width: 640px; max-height: 100%; min-height: min(520px, 100%); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #34343a; border-radius: 12px; background: #17171a; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<div style="flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 20px 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+<h2 id="pk-title" style="margin: 0; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.2px;">{{ pickerTitle }}</h2>
+<p style="margin: 0; font-size: 13px; color: #8b8b93;">{{ pickerHint }}</p>
+</div>
+<button type="button" onClick="{{ closePicker }}" aria-label="Close" style="display: flex; flex: 0 0 32px; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</div>
+
+<div class="dc-search" style="flex: 0 0 auto; position: relative; padding: 0 20px 14px; border-bottom: 1px solid #26262b;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 36px; padding: 5px 8px; box-sizing: border-box; border-radius: 6px; background: #111113; {{ pBarStyle }}">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8b93" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 15px; margin-right: 2px;"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span title="Locked to this slot's side" style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 12px;">
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8b8b93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span style="color: #8b8b93;">side</span>{{ pickerSide }}</span>
+<sc-for list="{{ pChipVals }}" as="c" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 2px 0 8px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #1d1d21; color: #f5f5f6; font-size: 12px;">
+<sc-if value="{{ c.hasKey }}" hint-placeholder-val="{{ true }}"><span style="color: #8b8b93;">{{ c.key }}</span></sc-if>
+{{ c.value }}
+<button type="button" aria-label="{{ c.removeLabel }}" onClick="{{ c.remove }}" style="display: flex; width: 18px; height: 18px; padding: 0; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: #8b8b93; cursor: pointer;">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</span>
+</sc-for>
+<input type="text" role="combobox" aria-label="Search or filter playbooks" aria-autocomplete="list" aria-controls="pk-suggest" aria-expanded="{{ pOpen }}" value="{{ pQ }}" onChange="{{ onPInput }}" onKeyDown="{{ onPKey }}" onFocus="{{ onPFocus }}" onBlur="{{ onPBlur }}" placeholder="Add a filter or search" style="flex: 1; min-width: 120px; height: 24px; padding: 0 2px; border: 0; background: transparent; color: #f5f5f6; font-size: 13px; outline: none;">
+</div>
+<sc-if value="{{ pOpen }}" hint-placeholder-val="{{ false }}">
+<div id="pk-suggest" role="listbox" aria-label="Filter suggestions" style="position: absolute; top: calc(100% - 10px); left: 20px; right: 20px; z-index: 5; display: flex; flex-direction: column; padding: 4px; border: 1px solid #34343a; border-radius: 8px; background: #1d1d21; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<sc-for list="{{ pSuggestions }}" as="sg" hint-placeholder-count="3">
+<button type="button" role="option" aria-selected="{{ sg.first }}" onMouseDown="{{ sg.apply }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 4px; color: #f5f5f6; text-align: left; font-size: 13px; cursor: pointer; {{ sg.style }}">
+<span><span style="color: #8b8b93;">{{ sg.keyText }}</span>{{ sg.valueText }}</span>
+<span style="margin-left: auto; font-size: 12px; color: #8b8b93;">{{ sg.hint }}</span>
+</button>
+</sc-for>
+<div style="margin-top: 4px; padding: 6px 8px 2px; border-top: 1px solid #26262b; font-size: 12px; color: #8b8b93;">Enter adds the top match · Backspace removes a filter</div>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 2px;">
+<sc-for list="{{ pItems }}" as="it" hint-placeholder-count="3">
+<button type="button" onClick="{{ it.pick }}" aria-pressed="{{ it.isSelected }}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 6px; text-align: left; cursor: pointer; color: #f5f5f6; {{ it.style }}">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+<span style="display: flex; align-items: baseline; gap: 8px;">
+<span style="font-size: 14px; font-weight: 500;">{{ it.name }}</span>
+<span style="font-size: 12px; color: #8b8b93;">{{ it.team }}</span>
+</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px;">
+<sc-for list="{{ it.chips }}" as="c" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; box-sizing: border-box; border: 1px solid #26262b; border-radius: 4px; background: #111113; font-size: 12px;"><sc-if value="{{ c.hasKey }}" hint-placeholder-val="{{ true }}"><span style="color: #8b8b93;">{{ c.key }}</span></sc-if>{{ c.value }}</span>
+</sc-for>
+</span>
+<sc-if value="{{ it.showNote }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8b8b93;">{{ it.note }}</span></sc-if>
+</span>
+<sc-if value="{{ it.isSelected }}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #c9c9ce;">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+Selected</span>
+</sc-if>
+</button>
+</sc-for>
+<sc-if value="{{ pEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 40px 16px; text-align: center;">
+<span style="font-size: 14px; font-weight: 500; color: #c9c9ce;">No playbooks match</span>
+<span style="font-size: 13px; color: #8b8b93;">Change the filters, or write this playbook first.</span>
+<a href="NewPlaybook.dc.html" style="margin-top: 8px; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #34343a; border-radius: 6px; background: #1d1d21; color: #f5f5f6; font-size: 13px; font-weight: 500; text-decoration: none;">New playbook</a>
+</div>
+</sc-if>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 32px 16px; box-sizing: border-box; background: rgba(0, 0, 0, 0.6);">
+<section role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-desc" onKeyDown="{{ onConfirmKey }}" style="width: 100%; max-width: 440px; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #34343a; border-radius: 12px; background: #17171a; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 4px;">
+<h2 id="del-title" style="margin: 0; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.2px;">Delete this session?</h2>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid #26262b; border-radius: 6px; background: #111113;">
+<span style="font-size: 13px; font-weight: 500;">{{ confirmName }}</span>
+<span style="font-size: 12px; color: #8b8b93;">{{ confirmMeta }}</span>
+</div>
+<p id="del-desc" style="margin: 0; font-size: 14px; color: #c9c9ce;">Its decision trace and outcome summary are deleted for good. Both playbooks stay as they are.</p>
+</div>
+<div style="flex: 0 0 auto; display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px 20px;">
+<button type="button" onClick="{{ cancelDelete }}" style="height: 36px; padding: 0 14px; border: 1px solid #34343a; border-radius: 6px; background: #1d1d21; color: #f5f5f6; font-size: 14px; font-weight: 500; cursor: pointer;">Cancel</button>
+<button type="button" class="dc-danger" onClick="{{ confirmDelete }}" style="height: 36px; padding: 0 14px; border: 1px solid #34343a; border-radius: 6px; background: #17171a; color: #f06066; font-size: 14px; font-weight: 500; cursor: pointer;">Delete session</button>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #34343a; border-radius: 8px; background: #1d1d21; color: #f5f5f6; font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9c9ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startState":{"editor":"enum","options":["New session","Saved session","Delete confirm"],"default":"New session"},"sidePanel":{"editor":"enum","options":["Open","Closed"],"default":"Open"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+books() {
+return [
+{ id: 1, name: 'A Main Execute', type: 'roundplan', buy: 'pistol', side: 'attack', map: 'ascent', team: 'main-roster', free: ['execute'] },
+{ id: 2, name: 'Mid Control Default', type: 'gameplan', buy: null, side: 'attack', map: 'ascent', team: 'main-roster', free: ['default'] },
+{ id: 3, name: 'Default Pistol Hold', type: 'roundplan', buy: 'pistol', side: 'defence', map: 'ascent', team: 'main-roster', free: ['hold'] },
+{ id: 4, name: 'B Retake Stack', type: 'roundplan', buy: 'full', side: 'defence', map: 'ascent', team: 'main-roster', free: ['retake'] },
+{ id: 8, name: 'Split A Pistol', type: 'roundplan', buy: 'pistol', side: 'attack', map: 'ascent', team: 'rival-team', free: ['split'] },
+{ id: 9, name: 'Pistol Stack A', type: 'roundplan', buy: 'pistol', side: 'defence', map: 'ascent', team: 'rival-team', free: ['stack'] },
+{ id: 5, name: 'Hookah Fake into A', type: 'roundplan', buy: 'force', side: 'attack', map: 'bind', team: 'main-roster', free: ['fake'] },
+{ id: 6, name: 'Short Save Setup', type: 'roundplan', buy: 'save', side: 'defence', map: 'bind', team: 'main-roster', free: [] },
+{ id: 10, name: 'Anti-eco Hold', type: 'roundplan', buy: 'full', side: 'defence', map: 'bind', team: 'rival-team', free: ['anti-eco'] },
+{ id: 11, name: 'Hookah Force Retake', type: 'roundplan', buy: 'force', side: 'defence', map: 'bind', team: 'rival-team', free: ['retake'] },
+{ id: 7, name: 'C Long Lurk', type: 'roundplan', buy: 'half', side: 'attack', map: 'haven', team: 'main-roster', free: ['lurk'] }
+];
+}
+panelStyle(closed) {
+// Width slides over 250ms; visibility flips after the close finishes so the hidden list can't take focus
+var ease = 'flex-basis 250ms cubic-bezier(0.2, 0, 0, 1)';
+return closed
+? 'flex: 0 0 0px; border-right: 0 solid #26262b; visibility: hidden; transition: ' + ease + ', visibility 0s linear 250ms;'
+: 'flex: 0 0 273px; border-right: 1px solid #26262b; visibility: visible; transition: ' + ease + ', visibility 0s;';
+}
+seedSessions() {
+return [
+{ id: 's4', atkId: 1, defId: 3, day: 'Today', time: '14:32', winner: 'attack', body: this.defaultBody(), turn: this.defaultTurn() },
+{ id: 's3', atkId: 8, defId: 3, day: 'Today', time: '11:05', winner: 'defence', body: 'The split hit A from Main and Short at 1:15, but the mid player had already rotated on the first sound and Heaven held. Both entries went down before the plant.', turn: 'Turning point 1:16: the Short player peeked alone.' },
+{ id: 's2', atkId: 1, defId: 9, day: 'Yesterday', time: '20:14', winner: 'defence', body: 'Mid saw one player at Heaven, so the A Main plan stayed. The rival stacks three on A on pistols, and the execute walked into a crossfire at Generator.', turn: 'Turning point 1:24: the read missed the stack.' },
+{ id: 's1', atkId: 5, defId: 11, day: 'Nov 26', time: '19:40', winner: 'attack', body: 'The Hookah fake pulled two defenders out of A by 1:10. The force buy hit A from Short and Showers and planted before the retake could regroup.', turn: 'Turning point 1:08: the rotate committed on utility alone.' }
+];
+}
+defaultBody() {
+return 'Spike down at 1:05 behind Generator. Defence’s mid player rotated late, so the execute hit A four against two, and the Wine post-plant cut the defuse.';
+}
+defaultTurn() {
+return 'Turning point 1:18: Heaven backed off the flash.';
+}
+sessionsOf(s) {
+return s.sessions || this.seedSessions();
+}
+vocab() {
+return {
+side: ['attack', 'defence'],
+type: ['roundplan', 'gameplan'],
+buy: ['pistol', 'force', 'full', 'save', 'half'],
+map: ['ascent', 'bind', 'haven', 'lotus', 'split', 'sunset', 'icebox'],
+team: ['main-roster', 'academy', 'rival-team']
+};
+}
+sessionVocab() {
+var v = this.vocab();
+return { winner: ['attack', 'defence'], type: v.type, buy: v.buy, map: v.map, team: v.team };
+}
+freeTags() {
+var out = [];
+this.books().forEach(function (b) { b.free.forEach(function (t) { if (out.indexOf(t) === -1) { out.push(t); } }); });
+return out;
+}
+suggest(q, chips, locked, vocab, free) {
+var v = vocab || this.vocab();
+var ft = free || this.freeTags();
+var keys = Object.keys(v);
+var used = chips.map(function (c) { return c.split(':')[0]; });
+var hintFor = function (k) { return v[k].slice(0, 3).join(', ') + (v[k].length > 3 ? '…' : ''); };
+q = (q || '').trim().toLowerCase();
+var out = [];
+if (q === '') {
+keys.forEach(function (k) { if (used.indexOf(k) === -1 && locked.indexOf(k) === -1) { out.push({ kind: 'key', key: k, value: '', hint: hintFor(k) }); } });
+return out;
+}
+var ci = q.indexOf(':');
+if (ci !== -1) {
+var k = q.slice(0, ci);
+var part = q.slice(ci + 1);
+if (v[k] && locked.indexOf(k) === -1) {
+v[k].forEach(function (val) { if (val.indexOf(part) === 0 && chips.indexOf(k + ':' + val) === -1) { out.push({ kind: 'chip', key: k, value: val, hint: '' }); } });
+}
+return out.slice(0, 8);
+}
+keys.forEach(function (k) { if (k.indexOf(q) === 0 && locked.indexOf(k) === -1) { out.push({ kind: 'key', key: k, value: '', hint: hintFor(k) }); } });
+keys.forEach(function (k) {
+if (locked.indexOf(k) !== -1) return;
+v[k].forEach(function (val) { if (val.indexOf(q) === 0 && chips.indexOf(k + ':' + val) === -1) { out.push({ kind: 'chip', key: k, value: val, hint: '' }); } });
+});
+ft.forEach(function (t) { if (t.indexOf(q) === 0 && chips.indexOf(t) === -1) { out.push({ kind: 'chip', key: '', value: t, hint: 'tag' }); } });
+return out.slice(0, 8);
+}
+tagsOf(b) {
+return ['type:' + b.type, 'side:' + b.side, 'map:' + b.map, 'team:' + b.team].concat(b.buy ? ['buy:' + b.buy] : []).concat(b.free);
+}
+matches(b, chips, text) {
+var tags = this.tagsOf(b);
+if (!chips.every(function (c) { return tags.indexOf(c) !== -1; })) return false;
+var words = (text || '').toLowerCase().split(/\s+/).filter(function (w) { return w && w.indexOf(':') === -1; });
+var hay = b.name.toLowerCase() + ' ' + tags.join(' ');
+return words.every(function (w) { return hay.indexOf(w) !== -1; });
+}
+withChip(chips, key, value) {
+var next = chips.filter(function (c) { return key ? c.split(':')[0] !== key : c !== value; });
+next.push(key ? key + ':' + value : value);
+return next;
+}
+chipVals(chips, onRemove) {
+return chips.map(function (c, i) {
+var ci = c.indexOf(':');
+var key = ci === -1 ? '' : c.slice(0, ci);
+return {
+hasKey: key !== '',
+key: key,
+value: ci === -1 ? c : c.slice(ci + 1),
+removeLabel: 'Remove filter ' + c,
+remove: function () { onRemove(i); }
+};
+});
+}
+suggestionVals(raw, apply) {
+return raw.map(function (sg, i) {
+return {
+keyText: sg.key ? sg.key + ':' : '',
+valueText: sg.value,
+hint: sg.hint,
+first: i === 0,
+style: i === 0 ? 'background: #232328;' : 'background: transparent;',
+apply: function (e) { if (e && e.preventDefault) { e.preventDefault(); } apply(sg); }
+};
+});
+}
+mismatch(a, b) {
+var out = [];
+if (a.type !== b.type) { out.push({ key: 'type', a: a.type, b: b.type }); }
+else if (a.type === 'roundplan' && a.buy !== b.buy) { out.push({ key: 'buy', a: a.buy, b: b.buy }); }
+if (a.map !== b.map) { out.push({ key: 'map', a: a.map, b: b.map }); }
+return out;
+}
+steps(key) {
+if (key === 'a') {
+return [
+{ id: 'a1', time: '1:40', decision: 'Take mid for info with two players', thought: 'Pistol round, so both sides are light on utility. Defence usually keeps two on A here. Sending two mid first tells us whether Heaven is held before we commit to anything.' },
+{ id: 'a2', time: '1:24', decision: 'Keep the A Main plan', thought: 'Mid saw one defender at Heaven and nobody at Tree. That is a normal two-on-A setup, not a stack. Swapping to B only pays off if A has three, so the plan stays.' },
+{ id: 'a3', time: '1:20', decision: 'Flash over the A Main wall and enter', thought: 'Heaven is the angle that kills the entry. A flash over the wall blinds Heaven and Generator together. The duelist goes in while it is up.' },
+{ id: 'a4', time: '1:12', decision: 'Trade the entry, take Generator', thought: 'The entry went down at Generator, but the second player is close enough to trade. Winning that fight leaves four of us against two on site.' },
+{ id: 'a5', time: '1:05', decision: 'Plant default behind Generator', thought: 'Four against two with the site clear. The default plant is covered from Wine and Main, which suits a pistol post-plant with little utility left.' },
+{ id: 'a6', time: '0:40', decision: 'Hold the post-plant from Wine', thought: 'The retake will come through Tree and Heaven. Wine sees the default plant without being seen from Tree. Keep the molly for the defuse.' }
+];
+}
+return [
+{ id: 'd1', time: '1:40', decision: 'Default setup: two A, one mid, two B', thought: 'No information yet. A balanced setup keeps every site retakeable on a pistol round where nobody has much utility.' },
+{ id: 'd2', time: '1:22', decision: 'Mid player waits for a second sound', thought: 'Utility at A Main could be a fake. Rotating on one sound risks leaving mid open, so the mid player waits for a second cue before moving.' },
+{ id: 'd3', time: '1:18', decision: 'Heaven player backs off the flash', thought: 'The flash came over the wall. Staying means fighting blind. Falling back keeps the player alive but gives up the angle on A Main.' },
+{ id: 'd4', time: '1:12', decision: 'Take the first fight at Generator', thought: 'The entry is exposed at Generator. One kill here slows the execute, though the trade is likely if the second attacker is close behind.' },
+{ id: 'd5', time: '1:00', decision: 'Retake from Tree and Heaven with three', thought: 'Spike is down at default. Three players can retake from two angles. The B player is still too far away to arrive in time.' },
+{ id: 'd6', time: '0:30', decision: 'Commit to the defuse', thought: 'Two attackers are left and the fake did not draw them out. The defuse has to start now or the round is lost on time.' }
+];
+}
+sched(key) {
+var t = 0;
+var list = this.steps(key).map(function (st) {
+var think = st.thought.length * 10;
+var o = Object.assign({}, st, { start: t, think: think });
+t = t + think + 400;
+return o;
+});
+return { steps: list, end: t };
+}
+total() {
+return Math.max(this.sched('a').end, this.sched('d').end);
+}
+stopTimer() {
+if (this._timer) { clearInterval(this._timer); this._timer = null; }
+}
+showToast(text) {
+var self = this;
+if (this._toastT) { clearTimeout(this._toastT); }
+this.setState({ toast: text });
+this._toastT = setTimeout(function () { self._toastT = null; self.setState({ toast: null }); }, 5000);
+}
+componentWillUnmount() {
+this.stopTimer();
+if (this._toastT) { clearTimeout(this._toastT); this._toastT = null; }
+}
+componentDidUpdate() {
+var s = this.state || {};
+if (s.phase !== 'running') return;
+[this._elA, this._elD].forEach(function (el) {
+if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 160) { el.scrollTop = el.scrollHeight; }
+});
+}
+finishRun() {
+var s = this.state || {};
+var d = new Date();
+var pad = function (n) { return ('0' + n).slice(-2); };
+var rec = {
+id: 'r' + d.getTime(), atkId: s.atkId || 1, defId: s.defId || 3,
+day: 'Today', time: pad(d.getHours()) + ':' + pad(d.getMinutes()),
+winner: 'attack', body: this.defaultBody(), turn: this.defaultTurn()
+};
+this.setState({ phase: 'idle', elapsed: 0, sessions: [rec].concat(this.sessionsOf(s)), activeId: rec.id, summaryHidden: false });
+this.showToast('Session saved');
+}
+runSim() {
+var self = this;
+var total = this.total();
+this.stopTimer();
+this.setState({ activeId: null, phase: 'running', elapsed: 0, expanded: {}, summaryHidden: false });
+this._timer = setInterval(function () {
+var e = ((self.state || {}).elapsed || 0) + 50;
+if (e >= total) { self.stopTimer(); self.finishRun(); }
+else { self.setState({ elapsed: e }); }
+}, 50);
+}
+renderVals() {
+var self = this;
+var s = this.state || {};
+var books = this.books();
+var byId = {};
+books.forEach(function (b) { byId[b.id] = b; });
+var teamLabel = function (t) { return t === 'main-roster' ? 'Main roster' : (t === 'academy' ? 'Academy' : '[Rival team]'); };
+var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+var start = this.props.startState || 'New session';
+var panelClosed = ('panelClosed' in s) ? !!s.panelClosed : this.props.sidePanel === 'Closed';
+
+var sessions = this.sessionsOf(s);
+var activeId = ('activeId' in s) ? s.activeId : (start === 'New session' ? null : 's4');
+var active = null;
+sessions.forEach(function (x) { if (x.id === activeId) { active = x; } });
+var confirmId = ('confirmId' in s) ? s.confirmId : (start === 'Delete confirm' ? 's4' : null);
+var confirmS = null;
+sessions.forEach(function (x) { if (x.id === confirmId) { confirmS = x; } });
+var isSaved = !!active;
+
+var atkB = byId[isSaved ? active.atkId : (s.atkId || 1)];
+var defB = byId[isSaved ? active.defId : (s.defId || 3)];
+var mism = this.mismatch(atkB, defB);
+var badKeys = mism.map(function (m) { return m.key; });
+var chipsFor = function (b, mark) {
+var c = [{ key: 'type', value: b.type }];
+if (b.buy) { c.push({ key: 'buy', value: b.buy }); }
+c.push({ key: 'map', value: b.map });
+return c.map(function (x) {
+var bad = mark && badKeys.indexOf(x.key) !== -1;
+return { key: x.key, value: x.value, style: bad ? 'border: 1px solid #f06066;' : 'border: 1px solid #26262b;' };
+});
+};
+var slot = function (b) { return { name: b.name, team: teamLabel(b.team), chips: chipsFor(b, true) }; };
+var matchText = mism.length === 0
+? 'Tags match: ' + [atkB.type, atkB.buy, atkB.map].filter(function (x) { return x; }).join(' · ')
+: 'Tags don’t match: ' + mism.map(function (m) { return m.key + ' (' + (m.a || 'none') + ' vs ' + (m.b || 'none') + ')'; }).join(', ') + '. Both playbooks need the same type, buy and map.';
+
+var phase = isSaved ? 'done' : (s.phase === 'running' ? 'running' : 'idle');
+var winner = isSaved ? active.winner : 'attack';
+var total = this.total();
+var elapsed = phase === 'done' ? total : (phase === 'idle' ? 0 : (s.elapsed || 0));
+var expanded = s.expanded || {};
+if (!this._setA) { this._setA = function (el) { self._elA = el; }; }
+if (!this._setD) { this._setD = function (el) { self._elD = el; }; }
+
+function buildSide(key, label, name, won) {
+var sc = self.sched(key);
+var sideDone = phase === 'done' || (phase === 'running' && elapsed >= sc.end);
+var steps = [];
+sc.steps.forEach(function (st) {
+if (phase === 'idle' || elapsed < st.start) return;
+var thinking = phase === 'running' && elapsed < st.start + st.think;
+var open = thinking || !!expanded[st.id];
+var chars = thinking ? Math.floor((elapsed - st.start) / 10) : st.thought.length;
+steps.push({
+id: st.id, time: st.time, decision: st.decision,
+isThinking: thinking, isDecided: !thinking, expanded: open, showThought: open,
+shownThought: st.thought.slice(0, chars),
+thoughtLabel: 'Thought for ' + Math.max(1, Math.round(st.think / 1000)) + 's',
+chevronStyle: open ? 'transform: rotate(180deg);' : '',
+nodeStyle: thinking ? 'border: 1px solid #f5f5f6; color: #f5f5f6; background: #1d1d21;' : 'border: 1px solid #34343a; color: #8b8b93; background: #17171a;',
+toggle: function () {
+var ex = Object.assign({}, (self.state || {}).expanded || {});
+ex[st.id] = !ex[st.id];
+self.setState({ expanded: ex });
+}
+});
+});
+var decided = steps.filter(function (x) { return x.isDecided; });
+var allOpen = decided.length > 0 && decided.every(function (x) { return x.expanded; });
+var statusLabel, statusStyle;
+if (phase === 'idle') { statusLabel = 'Waiting'; statusStyle = 'color: #8b8b93;'; }
+else if (phase === 'running' && !sideDone) { statusLabel = 'Thinking'; statusStyle = 'color: #c9c9ce;'; }
+else if (phase === 'running') { statusLabel = 'Finished'; statusStyle = 'color: #c9c9ce;'; }
+else { statusLabel = won ? 'Won' : 'Lost'; statusStyle = won ? 'color: #2fb457;' : 'color: #f06066;'; }
+var workLine = phase === 'idle' ? 'Decision transcript'
+: (sideDone ? 'Worked for ' + Math.round(sc.end / 1000) + 's · ' + sc.steps.length + ' decisions'
+: 'Working · ' + decided.length + ' of ' + sc.steps.length + ' decisions');
+return {
+aria: label + ' decision transcript', label: label, name: name,
+badgeStyle: key === 'a' ? 'background: #f5f5f6; color: #0a0a0b; border: 1px solid #f5f5f6;' : 'background: transparent; color: #f5f5f6; border: 1px solid #f5f5f6;',
+statusLabel: statusLabel, statusStyle: statusStyle,
+showPulse: phase === 'running' && !sideDone,
+workLine: workLine,
+showEmpty: phase === 'idle',
+showDoneNode: sideDone,
+showExpandAll: decided.length > 0,
+expandAllLabel: allOpen ? 'Collapse all' : 'Expand all',
+toggleAll: function () {
+var ex = Object.assign({}, (self.state || {}).expanded || {});
+decided.forEach(function (x) { ex[x.id] = !allOpen; });
+self.setState({ expanded: ex });
+},
+setEl: key === 'a' ? self._setA : self._setD,
+steps: steps
+};
+}
+
+// Sessions list
+var running = phase === 'running';
+var whenOf = function (x) { return x.day + ', ' + x.time; };
+var sessionTags = function (x) {
+var a = byId[x.atkId];
+var d = byId[x.defId];
+var t = ['type:' + a.type, 'map:' + a.map, 'winner:' + x.winner, 'team:' + a.team];
+if (d.team !== a.team) { t.push('team:' + d.team); }
+if (a.buy) { t.push('buy:' + a.buy); }
+return t;
+};
+var sChips = s.sChips || [];
+var sq = s.sQ || '';
+var sWords = sq.toLowerCase().split(/\s+/).filter(function (w) { return w && w.indexOf(':') === -1; });
+var shown = sessions.filter(function (x) {
+var tags = sessionTags(x);
+if (!sChips.every(function (c) { return tags.indexOf(c) !== -1; })) return false;
+var hay = (byId[x.atkId].name + ' ' + byId[x.defId].name + ' ' + tags.join(' ')).toLowerCase();
+return sWords.every(function (w) { return hay.indexOf(w) !== -1; });
+});
+var askDelete = function (id) { self.setState({ confirmId: id }); };
+var groupOf = function (x) { return x.day === 'Today' || x.day === 'Yesterday' ? x.day : 'Earlier'; };
+var sGroups = [];
+['Today', 'Yesterday', 'Earlier'].forEach(function (label) {
+var items = shown.filter(function (x) { return groupOf(x) === label; }).map(function (x) {
+var a = byId[x.atkId];
+var sel = x.id === activeId;
+return {
+atkName: a.name,
+defName: byId[x.defId].name,
+meta: cap(a.map) + ' · ' + (a.buy ? cap(a.buy) : 'Gameplan') + ' · ' + cap(x.winner) + ' won',
+time: label === 'Earlier' ? x.day : x.time,
+ariaCurrent: sel ? 'true' : 'false',
+style: sel ? 'background: #1d1d21;' : '',
+locked: running,
+deleteLabel: 'Delete session ' + a.name + ' vs ' + byId[x.defId].name + ', ' + whenOf(x),
+open: function () {
+self.setState({ activeId: x.id, atkId: x.atkId, defId: x.defId, expanded: {}, summaryHidden: false, picker: null });
+},
+askDelete: function () { askDelete(x.id); }
+};
+});
+if (items.length) { sGroups.push({ label: label, items: items }); }
+});
+var sRaw = this.suggest(sq, sChips, [], this.sessionVocab(), []);
+var sApply = function (sg) {
+if (sg.kind === 'key') { self.setState({ sQ: sg.key + ':', sFocus: true }); }
+else { self.setState({ sChips: self.withChip(sChips, sg.key, sg.value), sQ: '', sFocus: true }); }
+};
+var sSuggestions = this.suggestionVals(sRaw, sApply);
+var nS = sessions.length;
+var plural = function (n) { return n + (n === 1 ? ' session' : ' sessions'); };
+
+var openPicker = function (side) {
+var other = side === 'attack' ? defB : atkB;
+var pc = ['type:' + other.type];
+if (other.buy) { pc.push('buy:' + other.buy); }
+pc.push('map:' + other.map);
+self.setState({ picker: side, pChips: pc, pQ: '', pFocus: false });
+};
+var picker = s.picker || null;
+var pItems = [];
+var pChips = s.pChips || [];
+var pq = s.pQ || '';
+var pRaw = [];
+var pSuggestions = [];
+var pChipVals = [];
+var pApply = function () {};
+var pickerTitle = '';
+var pickerHint = '';
+if (picker) {
+var other = picker === 'attack' ? defB : atkB;
+var current = picker === 'attack' ? atkB : defB;
+pickerTitle = 'Choose ' + (picker === 'attack' ? 'an attack' : 'a defence') + ' playbook';
+pickerHint = 'Filters start on the tags of ' + other.name + ', so everything listed can play against it.';
+pItems = books.filter(function (b) { return b.side === picker && self.matches(b, pChips, pq); }).map(function (b) {
+var mm = self.mismatch(b, other);
+var chips = [{ key: 'type', value: b.type }];
+if (b.buy) { chips.push({ key: 'buy', value: b.buy }); }
+chips.push({ key: 'map', value: b.map });
+b.free.forEach(function (t) { chips.push({ key: '', value: t }); });
+chips = chips.map(function (c) { return Object.assign({}, c, { hasKey: c.key !== '' }); });
+var sel = b.id === current.id;
+return {
+name: b.name, team: teamLabel(b.team), chips: chips,
+isSelected: sel,
+style: sel ? 'border: 1px solid #f5f5f6; background: #1d1d21;' : 'border: 1px solid transparent; background: transparent;',
+showNote: mm.length > 0,
+note: 'Doesn’t match ' + other.name + ' on ' + mm.map(function (m) { return m.key; }).join(', '),
+pick: function () {
+self.stopTimer();
+var patch = { picker: null, phase: 'idle', elapsed: 0, expanded: {}, summaryHidden: false };
+patch[picker === 'attack' ? 'atkId' : 'defId'] = b.id;
+self.setState(patch);
+}
+};
+});
+pRaw = this.suggest(pq, pChips, ['side']);
+pApply = function (sg) {
+if (sg.kind === 'key') { self.setState({ pQ: sg.key + ':', pFocus: true }); }
+else { self.setState({ pChips: self.withChip(pChips, sg.key, sg.value), pQ: '', pFocus: true }); }
+};
+pSuggestions = this.suggestionVals(pRaw, pApply);
+pChipVals = this.chipVals(pChips, function (i) { self.setState({ pChips: pChips.filter(function (x, j) { return j !== i; }) }); });
+}
+
+return {
+subtitle: isSaved
+? 'A saved run, kept as it played. Run again to start a new session with the same playbooks.'
+: 'Pick two playbooks with matching tags and watch each side think through the round. Finished runs save to Sessions.',
+savedWhen: isSaved ? 'Saved · ' + whenOf(active) : '',
+showChange: !isSaved,
+panelClosed: panelClosed,
+panelStyle: this.panelStyle(panelClosed),
+togglePanel: function () { self.setState({ panelClosed: !panelClosed }); },
+
+sChipVals: this.chipVals(sChips, function (i) { self.setState({ sChips: sChips.filter(function (x, j) { return j !== i; }) }); }),
+sQ: sq,
+sPlaceholder: sChips.length ? 'Add a filter' : 'Search or filter',
+sOpen: !!s.sFocus && sSuggestions.length > 0,
+sSuggestions: sSuggestions,
+sBarStyle: s.sFocus ? 'border: 1px solid #8b8b93;' : 'border: 1px solid #34343a;',
+onSInput: function (e) { self.setState({ sQ: e.target.value, sFocus: true }); },
+onSFocus: function () { self.setState({ sFocus: true }); },
+onSBlur: function () { self.setState({ sFocus: false }); },
+onSKey: function (e) {
+if (e.key === 'Enter') { e.preventDefault(); if (sRaw.length) { sApply(sRaw[0]); } }
+else if (e.key === 'Backspace' && sq === '' && sChips.length) { self.setState({ sChips: sChips.slice(0, -1) }); }
+else if (e.key === 'Escape') { self.setState({ sFocus: false }); }
+},
+sCountLabel: shown.length === nS ? plural(nS) : shown.length + ' of ' + plural(nS),
+sHasFilters: sChips.length > 0 || sq !== '',
+sClear: function () { self.setState({ sChips: [], sQ: '' }); },
+sGroups: sGroups,
+sEmpty: shown.length === 0,
+sEmptyTitle: nS === 0 ? 'No saved sessions' : 'No sessions match',
+sEmptyBody: nS === 0 ? 'Finished runs are saved here automatically.' : 'Remove a filter, or clear them all.',
+showDraftRow: !isSaved,
+draftNames: atkB.name + ' vs ' + defB.name,
+draftStatus: running ? 'Running…' : 'Not run yet',
+newSession: function () { self.setState({ activeId: null, phase: 'idle', elapsed: 0, expanded: {}, summaryHidden: false }); },
+
+confirmOpen: !!confirmS,
+confirmName: confirmS ? byId[confirmS.atkId].name + ' vs ' + byId[confirmS.defId].name : '',
+confirmMeta: confirmS ? cap(byId[confirmS.atkId].map) + ' · ' + cap(confirmS.winner) + ' won · ' + whenOf(confirmS) : '',
+cancelDelete: function () { self.setState({ confirmId: null }); },
+onConfirmKey: function (e) { if (e.key === 'Escape') { self.setState({ confirmId: null }); } },
+confirmDelete: function () {
+if (!confirmS) return;
+var patch = { sessions: sessions.filter(function (x) { return x.id !== confirmS.id; }), confirmId: null };
+if (confirmS.id === activeId) {
+Object.assign(patch, { activeId: null, atkId: confirmS.atkId, defId: confirmS.defId, phase: 'idle', elapsed: 0, expanded: {}, summaryHidden: false });
+}
+self.setState(patch);
+self.showToast('Session deleted');
+},
+askDeleteActive: function () { if (active) { askDelete(active.id); } },
+hasToast: !!s.toast,
+toast: s.toast || '',
+
+atk: slot(atkB),
+def: slot(defB),
+matched: mism.length === 0,
+mismatched: mism.length > 0,
+matchText: matchText,
+openAtk: function () { openPicker('attack'); },
+openDef: function () { openPicker('defence'); },
+pickerOpen: !!picker,
+pickerTitle: pickerTitle,
+pickerHint: pickerHint,
+pickerSide: picker || '',
+pChipVals: pChipVals,
+pItems: pItems,
+pEmpty: !!picker && pItems.length === 0,
+pQ: pq,
+pOpen: !!s.pFocus && pSuggestions.length > 0,
+pSuggestions: pSuggestions,
+pBarStyle: s.pFocus ? 'border: 1px solid #8b8b93;' : 'border: 1px solid #34343a;',
+onPInput: function (e) { self.setState({ pQ: e.target.value, pFocus: true }); },
+onPFocus: function () { self.setState({ pFocus: true }); },
+onPBlur: function () { self.setState({ pFocus: false }); },
+onPKey: function (e) {
+if (e.key === 'Enter') { e.preventDefault(); if (pRaw.length) { pApply(pRaw[0]); } }
+else if (e.key === 'Backspace' && pq === '' && pChips.length) { self.setState({ pChips: pChips.slice(0, -1) }); }
+else if (e.key === 'Escape') { self.setState({ pFocus: false }); }
+},
+closePicker: function () { self.setState({ picker: null }); },
+isIdle: phase === 'idle',
+isRunning: running,
+isSaved: isSaved,
+showSummaryCard: isSaved && !s.summaryHidden,
+showSummaryBtn: isSaved && !!s.summaryHidden,
+outcomeTitle: cap(winner) + ' wins the round',
+outcomeBody: isSaved ? active.body : '',
+outcomeTurn: isSaved ? active.turn : '',
+hideSummary: function () { self.setState({ summaryHidden: true }); },
+showSummary: function () { self.setState({ summaryHidden: false }); },
+run: function () { if (mism.length === 0) { self.runSim(); } },
+runAgain: function () { self.setState({ atkId: atkB.id, defId: defB.id }); self.runSim(); },
+stop: function () { self.stopTimer(); self.setState({ phase: 'idle', elapsed: 0 }); },
+sides: [
+buildSide('a', 'Attack', atkB.name, winner === 'attack'),
+buildSide('d', 'Defence', defB.name, winner === 'defence')
+]
+};
+}
+}
+</script>
+</body>
+</html>
